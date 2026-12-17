@@ -5,6 +5,7 @@ import path from 'node:path';
 import config from './config.js';
 import { initDatabase } from './init.js';
 import { errorHandler } from './middleware/error.js';
+import { slidingSession } from './middleware/auth.js';
 import authRouter from './routes/auth.js';
 import notesRouter from './routes/notes.js';
 import uploadRouter from './routes/upload.js';
@@ -25,7 +26,8 @@ app.use(
 );
 app.use(express.json({ limit: '10mb' }));
 
-// API 路由
+// API 路由：所有有效访问自动顺延 30 天会话
+app.use('/api', slidingSession);
 app.use('/api/auth', authRouter);
 app.use('/api/notes', notesRouter);
 app.use('/api/upload', uploadRouter);

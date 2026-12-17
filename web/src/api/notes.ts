@@ -58,6 +58,21 @@ export function login(password: string): Promise<{ token: string }> {
   });
 }
 
+// 校验当前会话（支持仅凭 HttpOnly Cookie 恢复并顺延 30 天）
+export function fetchSession(): Promise<{ authed: boolean; token?: string }> {
+  return request<{ authed: boolean; token?: string }>('/auth/session');
+}
+
+// 主动续期当前有效会话
+export function refreshSession(): Promise<{ token: string }> {
+  return request<{ token: string }>('/auth/refresh', { method: 'POST' });
+}
+
+// 通知服务端清除 HttpOnly Cookie
+export function logout(): Promise<void> {
+  return request<void>('/auth/logout', { method: 'POST' });
+}
+
 // 触发宿主机远程更新（拉代码+重建+重启）
 export function triggerUpdate(): Promise<{ message: string }> {
   return request<{ message: string }>('/admin/update', { method: 'POST' });

@@ -25,7 +25,8 @@ const config = {
     // 管理员密码（明文环境变量），登录后签发 JWT
     adminPassword: process.env.ADMIN_PASSWORD || 'admin',
     jwtSecret: process.env.JWT_SECRET || 'note-dev-secret-change-me',
-    jwtExpiresIn: '7d'
+    // 登录免密有效期（天）：默认 30 天，有效期内任意访问自动顺延
+    jwtExpiresDays: Math.max(1, parseInt(process.env.JWT_EXPIRES_DAYS || '30', 10) || 30)
   },
   // 上传目录与前端静态产物目录，默认相对 server 根
   uploadDir: process.env.UPLOAD_DIR || path.resolve(__dirname, '../uploads'),
